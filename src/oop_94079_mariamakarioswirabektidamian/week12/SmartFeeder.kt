@@ -27,5 +27,25 @@ fun main() {
     var currentKibbleStock = 50
 
     println("===== SMART AUTO-FEEDER SYSTEM =====")
+
+    println("\n--- Jadwal Makan Pagi ---")
+
+    try {
+        currentKibbleStock = dispenseKibble(
+            requestedGram = 80,
+            availableGram = currentKibbleStock,
+            isJammed = false
+        )
+
+    } catch (e: DispenserJamException) {
+        println("Error Hardware: ${e.message}")
+
+    } catch (e: FoodEmptyException) {
+        println("Error Stok: ${e.message}")
+
+    } catch (e: Exception) {
+        println("Error Tidak Diketahui: ${e.message}")
+
+    }
 }
 
