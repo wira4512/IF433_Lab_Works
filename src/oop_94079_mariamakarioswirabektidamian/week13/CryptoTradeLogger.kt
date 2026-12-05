@@ -93,4 +93,10 @@ fun main() {
 
     println("=== CRYPTO TRADE LOGGER ===")
     println("Data transaksi berhasil disimpan.")
+
+    File(path).appendText(
+        "CORRUPT_ID,DOGEUSDT,Hold,XX,YY\n"
+    )
+
+    println("\n=== LOADING TRADE HISTORY ===")
 }
