@@ -14,3 +14,10 @@ data class TradeRecord(
     val pnl: Double
 )
 
+// ==========================================
+// 2. SERIALIZATION (EXTENSION FUNCTION)
+// ==========================================
+
+fun TradeRecord.toCsv(): String {
+    return "$id,$symbol,$type,$margin,$pnl"
+}
