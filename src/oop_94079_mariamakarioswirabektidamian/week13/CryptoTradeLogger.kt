@@ -99,4 +99,9 @@ fun main() {
     )
 
     println("\n=== LOADING TRADE HISTORY ===")
+
+    val loadedData = loadTrades(path)
+
+    val totalPnl = loadedData.sumOf { it.pnl }
+
 }
