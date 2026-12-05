@@ -59,3 +59,38 @@ fun loadTrades(path: String): List<TradeRecord> {
         emptyList()
     }
 }
+
+fun main() {
+
+    // Simulated trade records
+    val trades = listOf(
+        TradeRecord(
+            id = 1,
+            symbol = "BTCUSDT",
+            type = "Long",
+            margin = 100.0,
+            pnl = 25.50
+        ),
+        TradeRecord(
+            id = 2,
+            symbol = "ETHUSDT",
+            type = "Short",
+            margin = 200.0,
+            pnl = 40.75
+        ),
+        TradeRecord(
+            id = 3,
+            symbol = "SOLUSDT",
+            type = "Long",
+            margin = 150.0,
+            pnl = -12.25
+        )
+    )
+
+    // Save trades to CSV
+    val path = "crypto_trades.csv"
+    saveTrades(trades, path)
+
+    println("=== CRYPTO TRADE LOGGER ===")
+    println("Data transaksi berhasil disimpan.")
+}
