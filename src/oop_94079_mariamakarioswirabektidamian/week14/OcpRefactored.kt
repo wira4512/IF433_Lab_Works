@@ -11,3 +11,7 @@ class StudentDiscount : DiscountStartegy {
 class MemberDiscount : DiscountStartegy {
     override fun apply(price: Double) = price * 0.85
 }
+
+class SeniorDiscount : DiscountStartegy {
+    override fun apply(price: Double) = price * 0.75
+}
