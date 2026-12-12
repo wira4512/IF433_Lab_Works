@@ -7,9 +7,17 @@ class SafeOrderProcessor(
 
     fun processOrder(
         itemName: String,
-        finalPrice: Double,
-        customerType: String
+        basePrice: Double,
+        pricingStrategy: PricingStrategy
     ) {
+        val finalPrice = pricingStrategy.calculate(basePrice)
+
+        val customerType = when (pricingStrategy) {
+            is VipPricing -> "VIP"
+            is RegularPricing -> "REGULER"
+            else -> "CUSTOM"
+        }
+
         println("Memproses pesanan $itemName seharga $finalPrice")
 
         repo.saveOrder(itemName, finalPrice, customerType)
