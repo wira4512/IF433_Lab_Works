@@ -11,3 +11,7 @@ class DiscountCalculator {
         }
     }
 }
+
+class SafeDiscountCalculator(private val startegy: DiscountStartegy) {
+fun calculate(price: Double) = startegy.apply(price)
+}
